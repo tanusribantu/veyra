@@ -29,6 +29,7 @@ class RecommendationService:
         wardrobe_item_ids: Optional[List[str]] = None,
         constraints: Optional[List[Dict[str, Any]]] = None,
         result_limit: int = 3,
+        auth_user_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Generates, scores, ranks, and persists top outfit recommendations.
 
@@ -40,6 +41,7 @@ class RecommendationService:
             wardrobe_item_ids=wardrobe_item_ids,
             constraints=constraints,
             result_limit=result_limit,
+            auth_user_id=auth_user_id,
         )
         return recs
 
@@ -50,6 +52,7 @@ class RecommendationService:
         wardrobe_item_ids: Optional[List[str]] = None,
         constraints: Optional[List[Dict[str, Any]]] = None,
         result_limit: int = 3,
+        auth_user_id: Optional[str] = None,
     ) -> Tuple[List[Dict[str, Any]], bool, Optional[str]]:
         """Generates, scores, ranks, and persists top outfit recommendations with constraint metadata.
 
@@ -61,7 +64,7 @@ class RecommendationService:
         if not db_items:
             return [], False, None
 
-        item_dicts = [item.to_dict() for item in db_items]
+        item_dicts = [WardrobeService.serialize_item(item, auth_user_id=auth_user_id) for item in db_items]
         profile = ProfileService.get_or_create_profile(user_id=user_id)
         profile_dict = profile.to_dict()
 
@@ -202,7 +205,12 @@ class RecommendationService:
         return persisted_recs, is_blocked, block_explanation
 
     @classmethod
-    def list_recommendations(cls, user_id: str, limit: int = 10) -> List[Dict[str, Any]]:
+    def list_recommendations(
+        cls,
+        user_id: str,
+        limit: int = 10,
+        auth_user_id: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
         """Retrieve recent recommendations for a user."""
         recs = (
             Recommendation.query.filter_by(user_id=user_id)
@@ -210,13 +218,18 @@ class RecommendationService:
             .limit(limit)
             .all()
         )
-        return [r.to_dict() for r in recs]
+        return [r.to_dict(auth_user_id=auth_user_id) for r in recs]
 
     @classmethod
-    def get_recommendation(cls, user_id: str, recommendation_id: str) -> Optional[Dict[str, Any]]:
+    def get_recommendation(
+        cls,
+        user_id: str,
+        recommendation_id: str,
+        auth_user_id: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
         """Retrieve a specific recommendation by ID."""
         rec = Recommendation.query.filter_by(id=recommendation_id, user_id=user_id).first()
-        return rec.to_dict() if rec else None
+        return rec.to_dict(auth_user_id=auth_user_id) if rec else None
 
     @classmethod
     def submit_feedback(

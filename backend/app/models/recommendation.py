@@ -19,14 +19,15 @@ class Recommendation(db.Model):
     items = db.relationship("RecommendationItem", backref="recommendation", lazy=True, cascade="all, delete-orphan")
     feedback = db.relationship("Feedback", backref="recommendation", uselist=False, cascade="all, delete-orphan")
 
-    def to_dict(self):
+    def to_dict(self, auth_user_id: str = None):
+        resolved_auth_id = auth_user_id or (self.user.auth_user_id if self.user else None) or self.user_id
         return {
             "id": self.id,
             "user_id": self.user_id,
             "occasion": self.occasion,
             "score": round(self.score, 1),
             "breakdown": self.breakdown or {},
-            "items": [item.to_dict() for item in self.items],
+            "items": [item.to_dict(auth_user_id=resolved_auth_id) for item in self.items],
             "reasons": self.reasons or [],
             "fit_notes": self.fit_notes or [],
             "feedback": self.feedback.to_dict() if self.feedback else None,
@@ -45,9 +46,10 @@ class RecommendationItem(db.Model):
 
     wardrobe_item = db.relationship("WardrobeItem")
 
-    def to_dict(self):
+    def to_dict(self, auth_user_id: str = None):
         if self.wardrobe_item:
-            return self.wardrobe_item.to_dict()
+            from backend.app.services.wardrobe_service import WardrobeService
+            return WardrobeService.serialize_item(self.wardrobe_item, auth_user_id=auth_user_id)
         return {
             "id": self.wardrobe_item_id,
             "slot": self.slot,

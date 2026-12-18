@@ -289,6 +289,25 @@ describe('Phase 4C: Wardrobe Photo Upload, Confirm Step, and Visual Fallback', (
       expect(img).toHaveAttribute('src', 'https://example.com/linen-shirt.webp')
     })
 
+    it('prefers item.thumb_url over item.image_url when rendering from an item object', () => {
+      render(
+        <GarmentVisual
+          item={{
+            name: 'Navy Overshirt',
+            category: 'shirt',
+            slot: 'top',
+            color: 'navy',
+            thumb_url: 'https://example.com/overshirt_thumb.webp',
+            image_url: 'https://example.com/overshirt_full.webp',
+          }}
+        />
+      )
+
+      const img = screen.getByRole('img', { name: /Navy Overshirt/i })
+      expect(img.tagName.toLowerCase()).toBe('img')
+      expect(img).toHaveAttribute('src', 'https://example.com/overshirt_thumb.webp')
+    })
+
     it('falls back to architectural GarmentSvg when imageUrl is missing', () => {
       render(
         <GarmentVisual
