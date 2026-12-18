@@ -72,7 +72,14 @@ def test_recommendations_include_signed_photo_urls(app, sample_wardrobe, sample_
     recs = service.generate_recommendations(
         user_id=user.id,
         occasion="casual",
-        wardrobe_item_ids=[photo_item.id],
+        constraints=[
+            {
+                "constraint_type": "must_include",
+                "target_type": "item_id",
+                "target_value": photo_item.id,
+                "strength": "hard",
+            }
+        ],
         result_limit=1,
         auth_user_id=auth_id,
     )
