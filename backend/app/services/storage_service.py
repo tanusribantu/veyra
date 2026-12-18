@@ -93,7 +93,7 @@ class StorageService:
             ),
             "bucket": os.getenv("SUPABASE_WARDROBE_BUCKET", "wardrobe"),
             "max_size": int(os.getenv("MAX_UPLOAD_SIZE_BYTES", str(8 * 1024 * 1024))),
-            "max_dim": int(os.getenv("MAX_IMAGE_DIMENSION", "4096")),
+            "max_dim": int(os.getenv("MAX_IMAGE_DIMENSION", "2048")),
             "thumb_dim": int(os.getenv("THUMB_IMAGE_DIMENSION", "400")),
             "signed_expiry": int(os.getenv("SIGNED_URL_EXPIRY_SECONDS", "3600")),
             "local_dir": Path(os.getenv("LOCAL_UPLOAD_DIR", "backend/uploads")),

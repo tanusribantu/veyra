@@ -120,9 +120,9 @@ describe('OnboardingModal Component', () => {
     const skipComplexionBtn = screen.getByRole('button', { name: /Skip Step/i })
     fireEvent.click(skipComplexionBtn)
 
-    // Step 5: Proportions (skippable with zero photo uploads guarantee)
+    // Step 5: Proportions (skippable with no body photos guarantee)
     expect(screen.getByText(/STEP 5 OF 5/i)).toBeInTheDocument()
-    expect(screen.getByText(/Zero photo uploads/i)).toBeInTheDocument()
+    expect(screen.getByText(/No body photos required/i)).toBeInTheDocument()
 
     const finishBtn = screen.getByRole('button', { name: /Skip Measurements & Finish/i })
     await act(async () => {

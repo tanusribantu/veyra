@@ -625,7 +625,7 @@ export default function Recommendations({ onOpenMeasurements }) {
           <div className="banner-text-col">
             <h4>Personalization Operating in Standard Mode</h4>
             <p>
-              Your lookbook is scored on color harmonies and occasion rules. Add your proportion dimensions to calibrate silhouette balance (e.g. inverted triangle, hourglass, rectangle) with zero photo uploads.
+              Your lookbook is scored on color harmonies and occasion rules. Add your proportion dimensions to calibrate silhouette balance (e.g. inverted triangle, hourglass, rectangle) with no body photos required.
             </p>
           </div>
           <div className="banner-btn-col">

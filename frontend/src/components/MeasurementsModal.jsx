@@ -174,7 +174,7 @@ export default function MeasurementsModal({ isOpen, onClose, onMeasurementsUpdat
         <div className="privacy-pill-banner">
           <Lock size={14} className="privacy-icon" />
           <span>
-            <strong>Zero photo uploads.</strong> Data is stored locally in your private studio database and can be purged at any time.
+            <strong>No body photos required.</strong> Data is stored locally in your private studio database and can be purged at any time.
           </span>
         </div>
 

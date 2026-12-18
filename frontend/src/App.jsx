@@ -298,7 +298,7 @@ export function AppContent() {
 
         <div className="container footer-bottom-bar">
           <span>&copy; {new Date().getFullYear()} Veyra Studio &bull; Issue N° 01</span>
-          <span>Zero Photo Uploads &bull; Offline Vector Art &bull; Deterministic Harmony</span>
+          <span>Private Garment Photos &bull; Offline Vector Fallback &bull; Deterministic Harmony</span>
         </div>
       </footer>
     </div>

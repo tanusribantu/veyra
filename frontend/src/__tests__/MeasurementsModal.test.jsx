@@ -29,7 +29,7 @@ describe('MeasurementsModal Component', () => {
     )
 
     expect(screen.getByRole('heading', { name: /Proportion Intelligence/i })).toBeInTheDocument()
-    expect(screen.getByText(/Zero photo uploads/i)).toBeInTheDocument()
+    expect(screen.getByText(/No body photos required/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/Height/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/Shoulder Breadth/i)).toBeInTheDocument()
   })

@@ -286,7 +286,7 @@ export default function Home({
               <Shield size={24} className="philosophy-icon" />
               <h3>Private & Proportion-Aware</h3>
               <p>
-                Zero photo uploads or cloud biometrics. We evaluate deterministic geometric ratios locally, with complete one-click permanent deletion rights.
+                No body photos or cloud biometrics. Proportion ratios are evaluated locally, and optional garment photos stay strictly private and deletable.
               </p>
             </div>
           </div>

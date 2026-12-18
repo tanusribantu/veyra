@@ -81,9 +81,10 @@ const LENGTHS = [
 const PATTERNS = [
   { id: 'solid', label: 'Solid' },
   { id: 'striped', label: 'Striped' },
-  { id: 'plaid', label: 'Plaid / Check' },
+  { id: 'plaid', label: 'Plaid' },
+  { id: 'checkered', label: 'Checkered' },
+  { id: 'graphic', label: 'Graphic' },
   { id: 'floral', label: 'Floral' },
-  { id: 'printed', label: 'Printed / Graphic' },
 ]
 
 const ACCESSORY_TYPES = [

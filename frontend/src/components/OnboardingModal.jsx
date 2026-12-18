@@ -755,7 +755,7 @@ export default function OnboardingModal({ isOpen, onClose, onComplete }) {
             <div className="privacy-pill-banner" style={{ marginBottom: '1.25rem' }}>
               <Lock size={15} className="privacy-icon" />
               <span>
-                <strong>Zero photo uploads.</strong> Data is stored locally in your private studio database and evaluated purely via deterministic ratios or fit choices. You can skip this or delete it at any time.
+                <strong>No body photos required.</strong> Data is stored locally in your private studio database and evaluated purely via deterministic ratios or fit choices. You can skip this or delete it at any time.
               </span>
             </div>
 

@@ -454,7 +454,7 @@ export default function AuthModal({
           >
             <ShieldCheck size={16} style={{ flexShrink: 0, color: 'var(--accent)' }} />
             <span>
-              Zero Photo Uploads • Biometric Free • Encrypted Session. Data isolated strictly to your account.
+              No Body Photos • Private Garment Storage • Encrypted Session. Data isolated strictly to your account.
             </span>
           </div>
         </div>
