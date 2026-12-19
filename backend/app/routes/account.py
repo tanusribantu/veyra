@@ -56,7 +56,15 @@ def delete_account():
         except Exception as exc:
             logger.warning("Failed to invoke Supabase admin deletion: %s", str(exc))
 
-    # 2. Delete local user database record (cascades to all owned child entities)
+    # 2. Delete all user images from Supabase Storage and local fallback
+    try:
+        from backend.app.services.storage_service import StorageService
+        user_auth_id = auth_user_id or user.id
+        StorageService.delete_all_user_files(user_auth_id)
+    except Exception as exc:
+        logger.warning("Failed to delete user images on account deletion: %s", exc)
+
+    # 3. Delete local user database record (cascades to all owned child entities)
     db.session.delete(user)
     db.session.commit()
 

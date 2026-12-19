@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Plus, Trash2, Filter, Sparkles, AlertCircle } from 'lucide-react'
 import GarmentSvg from '../components/GarmentSvg'
+import GarmentVisual from '../components/GarmentVisual'
 import WardrobeItemModal from '../components/WardrobeItemModal'
 import { api } from '../services/api'
 import { useToast } from '../components/Toast'
@@ -136,11 +137,8 @@ export default function Wardrobe() {
             >
               {/* Garment Visual Canvas */}
               <div className="magazine-image-frame">
-                <GarmentSvg
-                  category={item.category}
-                  slot={item.slot}
-                  primaryColor={item.primary_color}
-                  silhouette={item.silhouette}
+                <GarmentVisual
+                  item={item}
                   size={190}
                 />
                 <div className="magazine-card-hover-actions">

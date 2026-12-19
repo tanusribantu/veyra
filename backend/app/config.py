@@ -42,6 +42,17 @@ class Config:
     )
     ALLOW_DEV_AUTH_OVERRIDE = False
 
+    # Wardrobe Storage Configuration (Phase 4C)
+    SUPABASE_WARDROBE_BUCKET = os.getenv("SUPABASE_WARDROBE_BUCKET", "wardrobe")
+    MAX_UPLOAD_SIZE_BYTES = int(os.getenv("MAX_UPLOAD_SIZE_BYTES", str(8 * 1024 * 1024)))  # 8 MB default
+    MAX_IMAGE_DIMENSION = int(os.getenv("MAX_IMAGE_DIMENSION", "2048"))
+    THUMB_IMAGE_DIMENSION = int(os.getenv("THUMB_IMAGE_DIMENSION", "400"))
+    SIGNED_URL_EXPIRY_SECONDS = int(os.getenv("SIGNED_URL_EXPIRY_SECONDS", "3600"))  # 1 hour
+    LOCAL_UPLOAD_DIR = Path(os.getenv("LOCAL_UPLOAD_DIR", str(BASE_DIR / "backend" / "uploads")))
+
+    # Auto-Tagging Configuration (Phase 4C)
+    TAGGING_CONFIDENCE_THRESHOLD = float(os.getenv("TAGGING_CONFIDENCE_THRESHOLD", "0.45"))
+
 
 class DevelopmentConfig(Config):
     """Development configuration using SQLite by default, or Supabase Postgres if DATABASE_URL is set."""

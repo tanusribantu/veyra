@@ -11,6 +11,7 @@ import {
   Check,
 } from 'lucide-react'
 import GarmentSvg from './GarmentSvg'
+import GarmentVisual from './GarmentVisual'
 
 /**
  * RadialScoreRing — An elegant, slim SVG ring showing the outfit compatibility score.
@@ -177,11 +178,8 @@ export default function OutfitLookbookCard({
           <div className="flatlay-main-stack">
             {topItem && (
               <div className="flatlay-item top-slot">
-                <GarmentSvg
-                  category={topItem.category || 'top'}
-                  slot="top"
-                  primaryColor={topItem.color || topItem.primary_color}
-                  silhouette={topItem.silhouette}
+                <GarmentVisual
+                  item={topItem}
                   size={160}
                 />
                 <span className="flatlay-item-label">{topItem.name}</span>
@@ -190,11 +188,8 @@ export default function OutfitLookbookCard({
 
             {bottomItem && (
               <div className="flatlay-item bottom-slot">
-                <GarmentSvg
-                  category={bottomItem.category || 'bottom'}
-                  slot="bottom"
-                  primaryColor={bottomItem.color || bottomItem.primary_color}
-                  silhouette={bottomItem.silhouette}
+                <GarmentVisual
+                  item={bottomItem}
                   size={160}
                 />
                 <span className="flatlay-item-label">{bottomItem.name}</span>
@@ -206,10 +201,8 @@ export default function OutfitLookbookCard({
           <div className="flatlay-side-stack">
             {shoesItem && (
               <div className="flatlay-item shoes-slot">
-                <GarmentSvg
-                  category="footwear"
-                  slot="footwear"
-                  primaryColor={shoesItem.color || shoesItem.primary_color}
+                <GarmentVisual
+                  item={shoesItem}
                   size={130}
                 />
                 <span className="flatlay-item-label">{shoesItem.name}</span>
@@ -218,10 +211,8 @@ export default function OutfitLookbookCard({
 
             {accessoryItems.map((acc, aIdx) => (
               <div key={acc.id || aIdx} className="flatlay-item accessory-slot">
-                <GarmentSvg
-                  category={acc.category || 'accessory'}
-                  slot={acc.slot || 'accessory'}
-                  primaryColor={acc.color || acc.primary_color}
+                <GarmentVisual
+                  item={acc}
                   size={110}
                 />
                 <span className="flatlay-item-label">{acc.name}</span>

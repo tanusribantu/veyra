@@ -33,6 +33,12 @@ def create_app(config_name: str = None) -> Flask:
     # Initialize Database
     db.init_app(app)
 
+    # Initialize Rate Limiter
+    from backend.app.limiter import limiter
+    limiter.init_app(app)
+    if app.config.get("TESTING"):
+        limiter.enabled = False
+
     # Register Blueprints
     api_prefix = app.config.get("API_PREFIX", "/api/v1")
     app.register_blueprint(health_bp, url_prefix=api_prefix)

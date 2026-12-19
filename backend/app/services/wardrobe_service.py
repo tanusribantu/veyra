@@ -32,6 +32,22 @@ class WardrobeService:
         return WardrobeItem.query.filter_by(id=item_id, user_id=user_id).first()
 
     @classmethod
+    def serialize_item(cls, item: WardrobeItem, auth_user_id: Optional[str] = None) -> Dict[str, Any]:
+        """Convert WardrobeItem to dictionary, populating signed URLs for images."""
+        d = item.to_dict()
+        if item.image_path:
+            from backend.app.services.storage_service import StorageService
+            user_auth_id = auth_user_id or (item.user.auth_user_id if item.user else None) or item.user_id
+            signed = StorageService.get_signed_url(user_auth_id, item.image_path)
+            if signed:
+                d["image_url"] = signed
+            if item.image_thumb_path:
+                thumb_signed = StorageService.get_signed_url(user_auth_id, item.image_thumb_path)
+                if thumb_signed:
+                    d["thumb_url"] = thumb_signed
+        return d
+
+    @classmethod
     def create_item(cls, user_id: str, data: Dict[str, Any]) -> WardrobeItem:
         """Add a new clothing piece to the user's digital wardrobe."""
         ProfileService.get_or_create_user(user_id)
@@ -44,11 +60,17 @@ class WardrobeService:
             category=data["category"],
             slot=data["slot"],
             color=data["color"],
+            secondary_color=data.get("secondary_color"),
             pattern=data.get("pattern", "solid"),
             fit=data.get("fit", "regular"),
             formality=data.get("formality", 2),
             style_tags=data.get("style_tags", []),
             image_url=data.get("image_url"),
+            image_path=data.get("image_path"),
+            image_thumb_path=data.get("image_thumb_path"),
+            suggested_tags=data.get("suggested_tags"),
+            confirmed_tags=data.get("confirmed_tags"),
+            tagging_metadata=data.get("tagging_metadata"),
             silhouette=data.get("silhouette"),
             neckline=data.get("neckline"),
             length=data.get("length"),
@@ -71,11 +93,17 @@ class WardrobeService:
             "category",
             "slot",
             "color",
+            "secondary_color",
             "pattern",
             "fit",
             "formality",
             "style_tags",
             "image_url",
+            "image_path",
+            "image_thumb_path",
+            "suggested_tags",
+            "confirmed_tags",
+            "tagging_metadata",
             "silhouette",
             "neckline",
             "length",
@@ -91,10 +119,19 @@ class WardrobeService:
 
     @classmethod
     def delete_item(cls, user_id: str, item_id: str) -> bool:
-        """Remove an item from the wardrobe."""
+        """Remove an item from the wardrobe and delete its associated image files."""
         item = cls.get_item(user_id, item_id)
         if not item:
             return False
+
+        # Clean up images in storage/local filesystem
+        if item.image_path or item.image_thumb_path:
+            auth_user_id = (item.user.auth_user_id if item.user else None) or user_id
+            from backend.app.services.storage_service import StorageService
+            if item.image_path:
+                StorageService.delete_file(auth_user_id, item.image_path)
+            if item.image_thumb_path:
+                StorageService.delete_file(auth_user_id, item.image_thumb_path)
 
         db.session.delete(item)
         db.session.commit()

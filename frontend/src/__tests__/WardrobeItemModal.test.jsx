@@ -66,7 +66,7 @@ describe('WardrobeItemModal Component', () => {
     fireEvent.change(screen.getByLabelText(/Neckline/i), { target: { value: 'collared' } })
     fireEvent.change(screen.getByLabelText(/Length/i), { target: { value: 'regular' } })
 
-    const submitBtn = screen.getByRole('button', { name: /Add to Collection/i })
+    const submitBtn = screen.getByRole('button', { name: /Add to (Collection|Wardrobe)/i })
     await act(async () => {
       fireEvent.click(submitBtn)
     })

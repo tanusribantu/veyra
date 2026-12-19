@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from pydantic import BaseModel, Field, model_validator
 from backend.app.schemas.constants import (
     CATEGORY_TO_SLOT,
@@ -19,11 +19,19 @@ class WardrobeCreateSchema(BaseModel):
     category: str
     slot: Optional[str] = None
     color: str = Field(..., min_length=1, max_length=32)
+    secondary_color: Optional[str] = None
     pattern: Optional[str] = "solid"
     fit: Optional[str] = "regular"
     formality: int = Field(default=2, ge=1, le=5)
     style_tags: Optional[List[str]] = Field(default_factory=list)
     image_url: Optional[str] = None
+    image_path: Optional[str] = None
+    image_thumb_path: Optional[str] = None
+
+    # Tagging metadata and confirmed tags
+    suggested_tags: Optional[Dict[str, Any]] = None
+    confirmed_tags: Optional[Dict[str, Any]] = None
+    tagging_metadata: Optional[Dict[str, Any]] = None
 
     # Optional Phase 1.5 attributes
     silhouette: Optional[str] = None
@@ -105,11 +113,19 @@ class WardrobeUpdateSchema(BaseModel):
     category: Optional[str] = None
     slot: Optional[str] = None
     color: Optional[str] = None
+    secondary_color: Optional[str] = None
     pattern: Optional[str] = None
     fit: Optional[str] = None
     formality: Optional[int] = Field(default=None, ge=1, le=5)
     style_tags: Optional[List[str]] = None
     image_url: Optional[str] = None
+    image_path: Optional[str] = None
+    image_thumb_path: Optional[str] = None
+
+    # Tagging metadata and confirmed tags
+    suggested_tags: Optional[Dict[str, Any]] = None
+    confirmed_tags: Optional[Dict[str, Any]] = None
+    tagging_metadata: Optional[Dict[str, Any]] = None
 
     # Optional Phase 1.5 attributes
     silhouette: Optional[str] = None

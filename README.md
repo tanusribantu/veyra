@@ -6,18 +6,23 @@ Veyra is a personal style intelligence platform designed to understand an indivi
 
 ## 🔒 Privacy & Data Storage Guarantees
 
-1. **Local Storage Only:**
-   - All body measurements (`height_cm`, `shoulder_cm`, `chest_bust_cm`, `waist_cm`, `hips_cm`), style quiz answers, constraints, and styling preferences are stored strictly locally in your local database.
-   - No biometric data or quiz responses are sent to external cloud APIs or third parties.
+1. **Local Storage & Biometric Security:**
+   - All body measurements (`height_cm`, `shoulder_cm`, `chest_bust_cm`, `waist_cm`, `hips_cm`), style quiz answers, constraints, and styling preferences are stored strictly in your database.
+   - No biometric data or quiz responses are sent to external third parties.
 
-2. **No Photo Storage or Processing:**
-   - **No photos or images are uploaded, stored, or processed**.
-   - Personal attributes (skin undertone, skin depth, face shape) are completely self-selected and voluntary.
+2. **Wardrobe Photograph Privacy & Security (Phase 4C):**
+   - **Strictly Private Bucket**: Wardrobe photos are uploaded directly to a private Supabase Storage bucket (`"wardrobe"`), or git-ignored local storage (`backend/uploads/`) during local development. The bucket is **never made public**.
+   - **Short-Lived Signed URLs**: Garment images are served exclusively via short-lived signed URLs (1-hour default) generated on-demand by the authenticated backend. Direct unauthenticated access is strictly prevented.
+   - **Per-User Folder Isolation**: Object paths follow `{auth_user_id}/{uuid}.webp`. User-supplied filenames are never used. Supabase Storage Row Level Security (RLS) policies guarantee that each user can only access objects within their designated folder.
+   - **EXIF & Geolocation Stripped**: All EXIF metadata (including GPS coordinates, device models, camera serial numbers, and timestamps) is stripped from every upload before saving or converting to WebP.
+   - **Single Purpose**: Photos are used solely to auto-tag garments (color extraction, silhouette, neckline, category, pattern) and display your curated collection.
+   - **Permanent Deletion Cascade**: Deleting a garment permanently deletes both the full photograph and thumbnail. Deleting your account permanently deletes all files stored under your account.
 
 3. **Permanent Right to Deletion:**
    - You can permanently delete all stored body measurements at any time via `DELETE /api/v1/measurements`.
    - You can delete style archetype quiz results at any time via `DELETE /api/v1/style-quiz/result`.
-   - You can delete saved default constraints at any time via `DELETE /api/v1/constraints/{id}`.
+   - You can delete individual wardrobe items and their associated photos via `DELETE /api/v1/wardrobe/{id}`.
+   - You can permanently delete your entire account and all associated wardrobe images via `DELETE /api/v1/account`.
 
 4. **Heuristic Styling Guidance Disclaimer:**
    - All personalization calculations, body proportion classifications, archetype matches, and color harmony ratings are **heuristic styling guidance and mathematical approximations**, not rigid fashion dogma or psychological diagnoses.

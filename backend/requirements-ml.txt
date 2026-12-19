@@ -1,0 +1,7 @@
+# Veyra Optional Machine Learning Dependencies for Auto-Tagging & Background Removal
+# Install only if running local inference on GPU/CPU:
+#   pip install -r backend/requirements-ml.txt
+
+rembg>=2.0.50,<3.0.0
+open-clip-torch>=2.24.0,<3.0.0
+fashion-clip>=0.2.0

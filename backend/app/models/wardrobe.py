@@ -18,6 +18,14 @@ class WardrobeItem(db.Model):
     formality = db.Column(db.Integer, nullable=False, default=2)  # 1 (ultra-casual) to 5 (formal)
     style_tags = db.Column(db.JSON, default=list)
     image_url = db.Column(db.String(256), nullable=True)
+    image_path = db.Column(db.String(256), nullable=True)
+    image_thumb_path = db.Column(db.String(256), nullable=True)
+    secondary_color = db.Column(db.String(32), nullable=True)
+
+    # Tagging metadata and confirmation tracking
+    suggested_tags = db.Column(db.JSON, nullable=True)
+    confirmed_tags = db.Column(db.JSON, nullable=True)
+    tagging_metadata = db.Column(db.JSON, nullable=True)
 
     # Optional styling attributes
     silhouette = db.Column(db.String(32), nullable=True)    # fitted, straight, relaxed, wide_leg, cropped, flowy
@@ -36,11 +44,18 @@ class WardrobeItem(db.Model):
             "category": self.category,
             "slot": self.slot,
             "color": self.color,
+            "primary_color": self.color,
+            "secondary_color": self.secondary_color,
             "pattern": self.pattern,
             "fit": self.fit,
             "formality": self.formality,
             "style_tags": self.style_tags or [],
             "image_url": self.image_url,
+            "image_path": self.image_path,
+            "image_thumb_path": self.image_thumb_path,
+            "suggested_tags": self.suggested_tags,
+            "confirmed_tags": self.confirmed_tags,
+            "tagging_metadata": self.tagging_metadata,
             "silhouette": self.silhouette,
             "neckline": self.neckline,
             "length": self.length,

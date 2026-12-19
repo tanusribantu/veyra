@@ -23,6 +23,16 @@ export function getAuthHeaders() {
   return headers
 }
 
+export function getMultipartAuthHeaders() {
+  const headers = {}
+  if (currentAccessToken) {
+    headers['Authorization'] = `Bearer ${currentAccessToken}`
+  } else {
+    headers['X-User-ID'] = 'user_001'
+  }
+  return headers
+}
+
 async function handleResponse(response) {
   if (!response.ok) {
     let errorDetail = `HTTP ${response.status}: ${response.statusText}`
@@ -92,6 +102,19 @@ export const api = {
       method: 'DELETE',
       headers: getAuthHeaders(),
     }).then(handleResponse),
+
+  uploadWardrobePhoto: (file) => {
+    const formData = new FormData()
+    formData.append('image', file)
+    return fetch(`${API_BASE}/wardrobe/upload`, {
+      method: 'POST',
+      headers: getMultipartAuthHeaders(),
+      body: formData,
+    }).then(handleResponse)
+  },
+
+  getTagAcceptanceAnalytics: () =>
+    fetch(`${API_BASE}/wardrobe/analytics/tag-acceptance`, { headers: getAuthHeaders() }).then(handleResponse),
 
   // Recommendations & Feedback
   generateRecommendations: ({ occasion = 'casual', wardrobeItemIds = null, constraints = null, resultLimit = 3 }) => {
